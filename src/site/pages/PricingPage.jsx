@@ -14,11 +14,12 @@ function formatUsd(amount) {
   return `$${amount.toLocaleString('en-US')}`
 }
 
+/* Below the step text, aligned with it from sm up (3.5rem icon + 0.75rem gap), full card width on phones. */
 function OnboardingVideo({ title }) {
   const videoId = ONBOARDING_VIDEO_IDS[title]
   if (!videoId) return null
   return (
-    <div className="mt-4 aspect-video overflow-hidden rounded-xl bg-slate-950 ring-1 ring-slate-200">
+    <div className="mt-5 aspect-video overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200 sm:ml-[4.25rem]">
       <iframe
         className="h-full w-full"
         src={onboardingEmbedUrl(videoId)}
@@ -90,15 +91,15 @@ export default function PricingPage() {
                       <path d="M3 8 1 5M9 5V1M15 8l3-3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
                     </svg>
                   </span>
-                  <div className="min-w-0 flex-1">
+                  <div>
                     <p className="text-xs font-bold uppercase tracking-widest text-blue-600">01 · Set up</p>
                     <h3 className="mt-2 font-bold text-slate-950">Profile set up</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-600">
                       Set up your profile, preferences, and availability before activating your first listing.
                     </p>
-                    <OnboardingVideo title="Profile set up" />
                   </div>
                 </div>
+                <OnboardingVideo title="Profile set up" />
               </div>
             </article>
             <article className="lg:col-span-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ">
@@ -121,13 +122,13 @@ export default function PricingPage() {
                       <path d="M3 8 1 5M9 5V1M15 8l3-3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
                     </svg>
                   </span>
-                  <div className="min-w-0 flex-1">
+                  <div>
                     <p className="text-xs font-bold uppercase tracking-widest text-blue-600">02 · Convert</p>
                     <h3 className="mt-2 font-bold text-slate-950">Showing scheduling</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-600">Turn content into clients with AI augmented showing experiences.</p>
-                    <OnboardingVideo title="Showing scheduling" />
                   </div>
                 </div>
+                <OnboardingVideo title="Showing scheduling" />
               </div>
             </article>
             <article className="lg:col-span-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ">
@@ -143,13 +144,13 @@ export default function PricingPage() {
                       <path d="M3 8 1 5M9 5V1M15 8l3-3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
                     </svg>
                   </span>
-                  <div className="min-w-0 flex-1">
+                  <div>
                     <p className="text-xs font-bold uppercase tracking-widest text-blue-600">03 · Automate</p>
                     <h3 className="mt-2 font-bold text-slate-950">AI showing operator</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-600">Support coordination and follow-up without adding more administrative work.</p>
-                    <OnboardingVideo title="AI showing operator" />
                   </div>
                 </div>
+                <OnboardingVideo title="AI showing operator" />
               </div>
             </article>
             <article className="lg:col-span-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ">
@@ -166,13 +167,13 @@ export default function PricingPage() {
                       <path d="M3 8 1 5M9 5V1M15 8l3-3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
                     </svg>
                   </span>
-                  <div className="min-w-0 flex-1">
+                  <div>
                     <p className="text-xs font-bold uppercase tracking-widest text-blue-600">04 · Understand</p>
                     <h3 className="mt-2 font-bold text-slate-950">Listing analytics</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-600">See showing and engagement activity, then identify the next opportunity.</p>
-                    <OnboardingVideo title="Listing analytics" />
                   </div>
                 </div>
+                <OnboardingVideo title="Listing analytics" />
               </div>
             </article>
           </div>

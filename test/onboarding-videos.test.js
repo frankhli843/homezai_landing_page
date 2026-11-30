@@ -36,7 +36,7 @@ test('every video id is a bare YouTube id with no share tracking', () => {
 
 test('each step title in the page has a matching video slot below its description', () => {
   for (const title of ONBOARDING_STEP_TITLES) {
-    const pattern = new RegExp(`>${title}</h3>\\s*<p[^>]*>[\\s\\S]*?</p>\\s*<OnboardingVideo title="${title}" />`)
+    const pattern = new RegExp(`>${title}</h3>\\s*<p[^>]*>[\\s\\S]*?</p>\\s*</div>\\s*</div>\\s*<OnboardingVideo title="${title}" />`)
     assert.match(pricing, pattern, `${title} video must follow its description`)
   }
 })
