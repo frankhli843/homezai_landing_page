@@ -52,6 +52,21 @@ test('the embed is lazy, titled, privacy enhanced and sends only the origin as r
   assert.doesNotMatch(pricing, /si=/)
 })
 
+// The site has no Tailwind compiler: utilities come from the static src/site/figma.css,
+// so a class missing there silently renders nothing (PR #34 shipped sm:ml-[4.25rem] and
+// ring-slate-200 dead).
+test('every utility class on the embed exists in figma.css', () => {
+  const css = readFileSync(path.join(repoRoot, 'src', 'site', 'figma.css'), 'utf8')
+  const component = pricing.slice(pricing.indexOf('function OnboardingVideo'), pricing.indexOf('export default function PricingPage'))
+  const classes = [...component.matchAll(/className="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/))
+  assert.ok(classes.includes('sm:ml-[4.25rem]') && classes.includes('ring-slate-200'))
+  for (const name of classes) {
+    const selector = '.' + name.replace(/[:[\].]/g, (c) => '\\' + c)
+    assert.ok(css.includes(selector + '{'), `${name} has no rule in figma.css`)
+  }
+  assert.match(css, /--color-slate-200:/)
+})
+
 const builtPricing = path.join(repoRoot, 'dist', 'pricing', 'index.html')
 test('the prerendered pricing page embeds three videos and none for step 03', { skip: !existsSync(builtPricing) && 'no build in dist/' }, () => {
   const html = readFileSync(builtPricing, 'utf8')
