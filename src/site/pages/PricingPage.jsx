@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import VirtualDemo from '../components/VirtualDemo.jsx'
+import { ONBOARDING_STEP_TITLES, ONBOARDING_VIDEO_IDS, onboardingEmbedUrl } from '../onboardingVideos.js'
 
 /* Pro plans: $8 per paid user per month, billed yearly ($96 per user per year). */
 const PRO_MONTHLY_PER_USER = 8
@@ -13,23 +14,19 @@ function formatUsd(amount) {
   return `$${amount.toLocaleString('en-US')}`
 }
 
-/*
- * The design reserves a 16:9 video for each onboarding step. The walkthroughs are not
- * recorded yet, so a step shows its written guidance alone until it has a YouTube id.
- */
-const ONBOARDING_VIDEO_IDS = {}
-
+/* Below the step text, aligned with it from sm up (3.5rem icon + 0.75rem gap), full card width on phones. */
 function OnboardingVideo({ title }) {
   const videoId = ONBOARDING_VIDEO_IDS[title]
   if (!videoId) return null
   return (
-    <div className="aspect-video bg-slate-950">
+    <div className="mt-5 aspect-video overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200 sm:ml-[4.25rem]">
       <iframe
         className="h-full w-full"
-        src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+        src={onboardingEmbedUrl(videoId)}
         title={`${title} walkthrough`}
         loading="lazy"
-        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen
       />
     </div>
@@ -74,14 +71,13 @@ export default function PricingPage() {
               Follow the value from first click to lasting trust
             </h2>
             <p className="mt-5 text-lg leading-8 text-slate-600">
-              {Object.keys(ONBOARDING_VIDEO_IDS).length > 0
+              {ONBOARDING_STEP_TITLES.every((title) => ONBOARDING_VIDEO_IDS[title])
                 ? 'Explore a curated learning path through the Homezai workflow, with a focused video walkthrough for every value add.'
                 : 'Explore a curated learning path through the Homezai workflow, one step at a time.'}
             </p>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-12">
             <article className="lg:col-span-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ">
-              <OnboardingVideo title="Profile set up" />
               <div className="p-6 ">
                 <div className="flex items-start gap-3">
                   <span className="relative inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 h-10 w-10 shrink-0 rounded-xl" aria-hidden="true">
@@ -103,10 +99,10 @@ export default function PricingPage() {
                     </p>
                   </div>
                 </div>
+                <OnboardingVideo title="Profile set up" />
               </div>
             </article>
             <article className="lg:col-span-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ">
-              <OnboardingVideo title="Showing scheduling" />
               <div className="p-6 ">
                 <div className="flex items-start gap-3">
                   <span className="relative inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 h-10 w-10 shrink-0 rounded-xl" aria-hidden="true">
@@ -132,10 +128,10 @@ export default function PricingPage() {
                     <p className="mt-2 text-sm leading-6 text-slate-600">Turn content into clients with AI augmented showing experiences.</p>
                   </div>
                 </div>
+                <OnboardingVideo title="Showing scheduling" />
               </div>
             </article>
             <article className="lg:col-span-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ">
-              <OnboardingVideo title="AI showing operator" />
               <div className="p-6 ">
                 <div className="flex items-start gap-3">
                   <span className="relative inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 h-10 w-10 shrink-0 rounded-xl" aria-hidden="true">
@@ -154,10 +150,10 @@ export default function PricingPage() {
                     <p className="mt-2 text-sm leading-6 text-slate-600">Support coordination and follow-up without adding more administrative work.</p>
                   </div>
                 </div>
+                <OnboardingVideo title="AI showing operator" />
               </div>
             </article>
             <article className="lg:col-span-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ">
-              <OnboardingVideo title="Listing analytics" />
               <div className="p-6 ">
                 <div className="flex items-start gap-3">
                   <span className="relative inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 h-10 w-10 shrink-0 rounded-xl" aria-hidden="true">
@@ -177,6 +173,7 @@ export default function PricingPage() {
                     <p className="mt-2 text-sm leading-6 text-slate-600">See showing and engagement activity, then identify the next opportunity.</p>
                   </div>
                 </div>
+                <OnboardingVideo title="Listing analytics" />
               </div>
             </article>
           </div>
