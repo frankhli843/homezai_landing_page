@@ -306,16 +306,6 @@ export default function HomePage() {
       </section>
       <section className="bg-blue-600 px-4 py-16 text-center text-white sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-3xl">
-          <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-[2rem] border p-4 shadow-xl border-blue-100 bg-white/85 shadow-blue-950/5 mb-10 max-w-xs text-slate-950">
-            <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-blue-200/40 blur-2xl" aria-hidden="true" />
-            <svg viewBox="0 0 390 250" className="relative h-auto w-full" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A community of real estate professionals">
-              <path d="M244 45c55-3 99 33 97 82-2 45-44 83-97 84-54 1-91-32-88-77 3-47 38-87 88-89Z" fill="#E7F1FF" />
-              <path d="M169 90c0 24-17 43-39 43S90 114 90 90s17-43 40-43 39 19 39 43Zm65-15c0 28-18 50-42 50s-43-22-43-50 19-50 43-50 42 22 42 50Zm73 17c0 23-16 41-37 41s-37-18-37-41 16-42 37-42 37 19 37 42Z" fill="white" stroke="#0F172A" strokeWidth="4" />
-              <path d="M90 89c-6-23 10-45 36-47 23-2 41 13 44 35-19 1-36-7-45-22-7 18-18 29-35 34Zm59-23c1-27 18-45 43-45 26 0 42 19 42 47-18-3-31-12-39-28-12 14-27 23-46 26Zm84 17c3-22 18-37 38-37 24 0 39 18 37 42-18-1-31-9-39-23-9 11-21 17-36 18Z" fill="#111827" />
-              <path d="M55 220c5-49 30-78 75-78 31 0 53 15 65 43 12-28 37-43 75-43 42 0 66 29 70 78M195 185c-5-39-5-55-3-60" stroke="#0F172A" strokeWidth="4" strokeLinecap="round" />
-              <path d="m292 34 2-19m15 25 12-15m0 33 18-6" stroke="#0F172A" strokeWidth="4" strokeLinecap="round" />
-            </svg>
-          </div>
           <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">
             <span className="block">Ready to Turn Your Listings</span>
             <span className="block">Into Opportunities?</span>

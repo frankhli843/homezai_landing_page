@@ -70,7 +70,7 @@ const STEPS = [
   {
     label: 'Schedule Showings From Social',
     title: 'Schedule Showings From Social',
-    intro: 'Share your booking link on social media. Buyers request a time and Homezai handles the scheduling.',
+    intro: 'Share your listing widget link from your listing. Buyers request a time and Homezai handles the scheduling.',
     icon: (
       <svg {...ICON_PROPS} className="lucide lucide-message-square-text h-6 w-6">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
