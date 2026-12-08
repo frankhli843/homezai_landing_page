@@ -27,13 +27,13 @@ export const TEAM_MEMBERS = [
     bio: 'Brian brings founder-level product and commercial experience to Homezai. A co-founder of Testimonial Tree and former Gartner leader, he connects what technology can do with what customers will adopt—turning AI-augmented showing coordination into a practical, scalable offering.',
   },
   {
-    name: 'Frank Li',
-    title: 'Director of Engineering',
-    photo: '/images/team/frank-li.webp',
+    name: 'John L.',
+    title: 'Director of AI and Engineering',
+    photo: '/images/team/john-l.webp',
     photoWidth: 500,
     photoHeight: 375,
     linkedin: null,
-    bio: 'Frank leads the engineering behind Homezai’s AI-augmented showing platform. His background spans FAANG engineering, AI-enabled tools, enterprise applications, and scalable systems, helping turn Homezai’s product vision into reliable software built for growth.',
+    bio: 'John leads the engineering behind Homezai’s AI-augmented showing platform. His background spans FAANG engineering, AI-enabled tools, enterprise applications, and scalable systems, helping turn Homezai’s product vision into reliable software built for growth.',
   },
   {
     name: 'Ashley Ogden',

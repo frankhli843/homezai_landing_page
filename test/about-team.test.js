@@ -9,7 +9,7 @@ import { TEAM_INTRO, TEAM_MEMBERS } from '../src/site/team.js'
 /*
  * Brian's 2026-12-07 request: an "Our Team" section on the About page with the six
  * leadership cards from his Figma mockup, three per row on desktop. Only four people
- * have a verified LinkedIn URL; Frank and Jason get no link at all, and Jason's photo
+ * have a verified LinkedIn URL; John and Jason get no link at all, and Jason's photo
  * is still pending. The bios are the short Figma copy, never the reference document,
  * which carries internal editorial remarks.
  */
@@ -31,7 +31,7 @@ test('six team members in the mockup order with their titles', () => {
     [
       ['Ninoska “Nina” Fabbri', 'Founder & Chief Executive Officer'],
       ['Brian Schoedel', 'Vice President'],
-      ['Frank Li', 'Director of Engineering'],
+      ['John L.', 'Director of AI and Engineering'],
       ['Ashley Ogden', 'Strategic Partnerships'],
       ['Suzanne Vetillart', 'Advisor'],
       ['Jason Kahan', 'Co-Founder & Investor'],
@@ -43,7 +43,7 @@ test('six team members in the mockup order with their titles', () => {
 test('LinkedIn links exist only for the four verified profiles', () => {
   const linked = Object.fromEntries(TEAM_MEMBERS.filter((member) => member.linkedin).map((member) => [member.name, member.linkedin]))
   assert.deepEqual(linked, VERIFIED_LINKEDIN)
-  assert.equal(TEAM_MEMBERS.find((member) => member.name === 'Frank Li').linkedin, null)
+  assert.equal(TEAM_MEMBERS.find((member) => member.name === 'John L.').linkedin, null)
   assert.equal(TEAM_MEMBERS.find((member) => member.name === 'Jason Kahan').linkedin, null)
 })
 
@@ -132,4 +132,14 @@ test('no editorial remark appears anywhere in the built site', { skip: !existsSy
       assert.doesNotMatch(text, remark, `${path.relative(repoRoot, file)} contains ${remark}`)
     }
   }
+})
+
+// The approved public identity must also cover bio text and asset URLs.
+test('public team content uses the approved pseudonym throughout', () => {
+  const member = TEAM_MEMBERS[2]
+  assert.equal(member.name, 'John L.')
+  assert.equal(member.title, 'Director of AI and Engineering')
+  assert.match(member.bio, /^John leads /)
+  assert.equal(member.photo, '/images/team/john-l.webp')
+  assert.doesNotMatch(JSON.stringify(TEAM_MEMBERS), /frank/i)
 })
