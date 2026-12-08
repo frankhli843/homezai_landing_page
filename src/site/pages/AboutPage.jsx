@@ -1,5 +1,60 @@
 import { trackCtaClick } from '../../analytics'
 import { Link } from 'react-router-dom'
+import { TEAM_INTRO, TEAM_MEMBERS } from '../team'
+
+function TeamCard({ member }) {
+  return (
+    <article className="group">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-gradient-to-br from-blue-50 to-blue-100">
+        {member.photo ? (
+          <img
+            src={member.photo}
+            alt={`${member.name}, ${member.title} at Homezai`}
+            width={member.photoWidth}
+            height={member.photoHeight}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+          />
+        ) : (
+          <div className="flex h-full flex-col items-center justify-center text-[#0C3D8A]">
+            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white/80 shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-user-round h-9 w-9" aria-hidden="true">
+                <circle cx="12" cy="8" r="5" />
+                <path d="M20 21a8 8 0 0 0-16 0" />
+              </svg>
+            </span>
+            <span className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-blue-700">Photo coming soon</span>
+          </div>
+        )}
+      </div>
+      <div className="px-1 pt-6">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h3 className="text-2xl font-bold tracking-tight text-slate-950">{member.name}</h3>
+            <p className="mt-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#0F76EC]">{member.title}</p>
+          </div>
+          {member.linkedin && (
+            <a
+              href={member.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${member.name} on LinkedIn`}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-200 text-[#0C3D8A] transition-colors hover:border-[#0F76EC] hover:bg-[#0F76EC] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#0F76EC] focus:ring-offset-2"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-linkedin h-5 w-5" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+          )}
+        </div>
+        <p className="mt-5 leading-7 text-slate-600">{member.bio}</p>
+      </div>
+    </article>
+  )
+}
 
 export default function AboutPage() {
   return (
@@ -23,6 +78,22 @@ export default function AboutPage() {
           </div>
           <div className="mx-auto w-full max-w-lg rounded-[2rem] border border-blue-100 bg-white/80 p-5 shadow-xl shadow-blue-900/5">
             <img src="/images/site/more-time-for-people.png" alt="Three people connecting in a community" className="h-auto w-full" />
+          </div>
+        </div>
+      </section>
+      <section id="our-team" className="scroll-mt-24 overflow-hidden bg-white px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-8 lg:grid-cols-[0.38fr_0.62fr] lg:items-end">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-widest text-[#0F76EC]">Our Team</p>
+              <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-5xl">The humans behind Homezai</h2>
+            </div>
+            <p className="max-w-3xl text-lg leading-8 text-slate-600 lg:justify-self-end">{TEAM_INTRO}</p>
+          </div>
+          <div className="mt-14 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+            {TEAM_MEMBERS.map((member) => (
+              <TeamCard key={member.name} member={member} />
+            ))}
           </div>
         </div>
       </section>
