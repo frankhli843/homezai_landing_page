@@ -8,10 +8,10 @@ import { TEAM_INTRO, TEAM_MEMBERS } from '../src/site/team.js'
 
 /*
  * Brian's 2026-12-07 request: an "Our Team" section on the About page with the six
- * leadership cards from his Figma mockup, three per row on desktop. Only four people
- * have a verified LinkedIn URL; John and Jason get no link at all, and Jason's photo
- * is still pending. The bios are the short Figma copy, never the reference document,
- * which carries internal editorial remarks.
+ * leadership cards from his Figma mockup, three per row on desktop. All six members
+ * have 4:3 WebP headshots supplied; still only four people have a verified LinkedIn URL
+ * (John and Jason get no link at all). The bios are the short Figma copy, never the
+ * reference document, which carries internal editorial remarks.
  */
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -55,12 +55,8 @@ test('no reference document editorial remark is published', () => {
   }
 })
 
-test('every photo is a small web image with its intrinsic size declared, and Jason shows the placeholder', () => {
+test('every photo is a small 4:3 WebP image with its intrinsic size declared', () => {
   for (const member of TEAM_MEMBERS) {
-    if (member.name === 'Jason Kahan') {
-      assert.equal(member.photo, null)
-      continue
-    }
     assert.match(member.photo, /^\/images\/team\/[a-z-]+\.webp$/)
     const file = path.join(repoRoot, 'public', member.photo)
     assert.ok(existsSync(file), `${member.photo} is missing`)
@@ -70,6 +66,10 @@ test('every photo is a small web image with its intrinsic size declared, and Jas
     // Within a pixel of 4:3; Brian's 337px source cannot divide exactly.
     assert.ok(Math.abs(member.photoWidth * 3 - member.photoHeight * 4) <= 4, `${member.name} photo is not 4:3`)
   }
+  const jason = TEAM_MEMBERS.find((member) => member.name === 'Jason Kahan')
+  assert.equal(jason.photo, '/images/team/jason-kahan.webp')
+  assert.equal(jason.photoWidth, 448)
+  assert.equal(jason.photoHeight, 336)
   assert.match(about, /Photo coming soon/)
 })
 
@@ -112,8 +112,11 @@ test('the prerendered about page shows six cards and exactly four LinkedIn links
   assert.deepEqual(names, TEAM_MEMBERS.map((member) => member.name))
   const links = [...section.matchAll(/<a href="([^"]+)"[^>]*aria-label="([^"]+)"/g)].map((m) => [m[1], m[2]])
   assert.deepEqual(links, Object.entries(VERIFIED_LINKEDIN).map(([name, url]) => [url, `${name} on LinkedIn`]))
-  assert.equal([...section.matchAll(/<img /g)].length, 5)
-  assert.equal([...section.matchAll(/loading="lazy"/g)].length, 5)
+  assert.equal([...section.matchAll(/<img /g)].length, 6)
+  assert.equal([...section.matchAll(/loading="lazy"/g)].length, 6)
+  assert.match(section, /src="\/images\/team\/jason-kahan\.webp"/)
+  assert.match(section, /alt="Jason Kahan, Co-Founder (?:&amp;|&) Investor at Homezai"/)
+  assert.doesNotMatch(section, /Photo coming soon/)
 })
 
 test('no editorial remark appears anywhere in the built site', { skip: !existsSync(builtAbout) && 'no build in dist/' }, () => {
@@ -142,4 +145,10 @@ test('public team content uses the approved pseudonym throughout', () => {
   assert.match(member.bio, /^John leads /)
   assert.equal(member.photo, '/images/team/john-l.webp')
   assert.doesNotMatch(JSON.stringify(TEAM_MEMBERS), /frank/i)
+  if (existsSync(builtAbout)) {
+    const html = readFileSync(builtAbout, 'utf8')
+    assert.match(html, /John L\./)
+    assert.match(html, /Director of AI and Engineering/)
+    assert.doesNotMatch(html, /frank/i)
+  }
 })
