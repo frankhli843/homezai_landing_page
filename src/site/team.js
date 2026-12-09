@@ -1,8 +1,9 @@
 /*
  * Leadership team for the About page "Our Team" section, in the order of Brian's
- * Figma mockup (2026-12-07). Bios are the short Figma copy. A member without a
- * verified LinkedIn URL gets no link, and one without a photo shows the
- * "Photo coming soon" placeholder, so adding Jason's photo later is one field here.
+ * Figma mockup (2026-12-07). Bios are the short Figma copy. All six members have
+ * 4:3 WebP headshots; a member without a verified LinkedIn URL gets no link, and
+ * the card component still falls back to a "Photo coming soon" placeholder if a
+ * future member has no photo.
  */
 export const TEAM_INTRO =
   'Real estate runs on relationships. Our team combines brokerage experience, product building, engineering, partnerships, and firsthand ownership to make AI useful without losing the human connection.'
@@ -56,7 +57,9 @@ export const TEAM_MEMBERS = [
   {
     name: 'Jason Kahan',
     title: 'Co-Founder & Investor',
-    photo: null,
+    photo: '/images/team/jason-kahan.webp',
+    photoWidth: 448,
+    photoHeight: 336,
     linkedin: null,
     bio: 'Jason supports Homezai as a co-founder and investor, helping the team build for long-term impact in real estate.',
   },
