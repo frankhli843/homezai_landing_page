@@ -1,6 +1,7 @@
 /*
  * Leadership team for the About page "Our Team" section, in the order of Brian's
- * Figma mockup (2026-12-07). Bios are the short Figma copy. All six members have
+ * Figma mockup (2026-12-07). Jason's bio also includes Nina's 2026-12-12 copy.
+ * The other bios remain the short Figma copy. All six members have
  * 4:3 WebP headshots; a member without a verified LinkedIn URL gets no link, and
  * the card component still falls back to a "Photo coming soon" placeholder if a
  * future member has no photo.
@@ -61,6 +62,6 @@ export const TEAM_MEMBERS = [
     photoWidth: 448,
     photoHeight: 336,
     linkedin: null,
-    bio: 'Jason supports Homezai as a co-founder and investor, helping the team build for long-term impact in real estate.',
+    bio: "Jason supports Homezai as a co-founder and investor, helping the team build for long-term impact in real estate. Jason Kahan is a serial entrepreneur with more than 30 years of experience founding, buying, and selling companies across transportation, vocational education, sports management, technology, hospitality, and manufacturing. He was a principal in the development and sale of Yellow Group, the second-largest taxi company in the U.S. He was also an investor and principal in American Diesel Training Centers, vocational schools for trades including AI workers and HVAC, which was sold to Penske Group in 2025. He is currently a founding partner of Homezai/Jasnin, as well as CEO and owner of The Worldwide Group, a manufacturer focused on critical materials and reshoring the American manufacturing base and supply chain.",
   },
 ]
