@@ -1,10 +1,12 @@
+import { openCookiePreferences } from '../../privacy/consentStore.js'
+
 export default function PrivacyPage() {
   return (
     <main id="main-content" tabIndex="-1">
       <div className="pt-16 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">Privacy Policy – Homezai.com</h1>
-          <p className="text-gray-600 mb-8">Last Updated: 12/08/2025</p>
+          <p className="text-gray-600 mb-8">Last Updated: December 20, 2026</p>
           <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-[2rem] border p-4 shadow-xl border-blue-100 bg-white/85 shadow-blue-950/5 mb-10 max-w-xs">
             <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-blue-200/40 blur-2xl" aria-hidden="true" />
             <svg viewBox="0 0 390 250" className="relative h-auto w-full" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A community of real estate professionals">
@@ -114,14 +116,10 @@ export default function PrivacyPage() {
                 <li>analyze usage patterns,</li>
                 <li>support personalized experiences.</li>
               </ul>
-              <p className="text-gray-700 leading-relaxed mb-4">You may adjust your browser settings to block cookies.</p>
-              <p className="text-gray-700 leading-relaxed">
-                {"This website uses Google Analytics 4 to understand website traffic, visitor behavior, device and browser information, and marketing performance. Google Analytics collects anonymized, aggregated data and does not identify individual visitors by name. For more information, see "}
-                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-700 underline">{"Google's Privacy Policy"}</a>
-                {". To opt out of Google Analytics data collection, you may use the "}
-                <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-700 underline">Google Analytics Opt-out Browser Add-on</a>
-                {" or adjust your browser settings."}
-              </p>
+              <p className="text-gray-700 leading-relaxed mb-4">Essential cookies support security, sign-in and your privacy choices. Optional analytics and advertising cookies stay off until you accept the relevant category. Your choice is remembered for up to 180 days across homezai.com and app.homezai.com. Declining optional cookies does not prevent access to the Services.</p>
+              <p className="text-gray-700 leading-relaxed mb-4">With analytics consent, Google Analytics 4 measures visits, page views, device and browser information, and interactions on our marketing website. Google may process online identifiers and device data. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Google’s Privacy Policy</a> and its <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Analytics Opt-out Browser Add-on</a>.</p>
+              <p className="text-gray-700 leading-relaxed mb-4">With advertising consent, Meta Pixel measures activity on our marketing website and registration and subscription conversion screens in the app. Events can include page and feature views, sign-up or demo interest, successful contact requests, account creation, and initial paid subscription value and currency. Meta may receive cookie identifiers, IP address, browser information and event data, and associate activity with your Meta account to measure campaigns and retarget visitors with ads on Facebook and Instagram. We do not send names, email addresses, passwords or form answers as Pixel event parameters. Public agent booking pages and other authenticated app activity are excluded. See <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Meta’s Privacy Policy</a>.</p>
+              <p className="text-gray-700 leading-relaxed mb-4">Use <button type="button" onClick={openCookiePreferences} className="privacy-footer-button text-blue-600">Cookie preferences</button> here or in the footer to accept, decline or change either category independently. Withdrawing consent stops future optional tracking. It cannot remove data already transmitted. You can also clear cookies in your browser or manage advertising preferences in your Google and Meta accounts. Browser restrictions and declined consent limit conversion measurement, and registration-abandonment signals are best-effort.</p>
             </section>
             <section className="mb-10">
               <h2 className="text-2xl font-bold text-gray-900 mb-4">8. Data Security</h2>

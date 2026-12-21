@@ -1,3 +1,6 @@
+import { readConsent } from './privacy/advertising.js'
+import { trackAdvertising } from './privacy/instrumentation.js'
+
 // GA4 helper for Homezai landing site (G-VJ5C0CSR0B)
 // This file provides lightweight wrappers around window.gtag.
 // No PII is sent — only structural metadata (page paths, button locations, event categories).
@@ -10,9 +13,10 @@ const GA_ID = 'G-VJ5C0CSR0B'
  * @param {string} [title] - page title (falls back to document.title)
  */
 export function trackPageView(path, title) {
-  if (typeof window.gtag !== 'function') return
+  if (typeof window === 'undefined' || !readConsent()?.analytics || typeof window.gtag !== 'function') return
   window.gtag('config', GA_ID, {
-    page_path: path,
+    page_path: path.split(/[?#]/)[0],
+    page_location: window.location.origin + path.split(/[?#]/)[0],
     page_title: title || document.title,
   })
 }
@@ -24,7 +28,8 @@ export function trackPageView(path, title) {
  * @param {Object} [params] - non-sensitive parameters (location, category, page_path)
  */
 export function trackEvent(eventName, params) {
-  if (typeof window.gtag !== 'function') return
+  if (eventName === 'try_now_click' || eventName === 'try_now_app_click') trackAdvertising('SignUpClick', { button_location: params?.button_location || 'try_now', content_name: eventName })
+  if (typeof window === 'undefined' || !readConsent()?.analytics || typeof window.gtag !== 'function') return
   window.gtag('event', eventName, params || {})
 }
 

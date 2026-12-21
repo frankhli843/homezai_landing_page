@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { trackAdvertising } from '../../privacy/instrumentation.js'
 
 import Sparkle from './Sparkle.jsx'
 
@@ -81,6 +82,11 @@ const STEPS = [
 
 export default function VirtualDemo() {
   const [active, setActive] = useState(0)
+  const tracked = useRef(false)
+  const interact = (index) => {
+    setActive(index)
+    if (!tracked.current) tracked.current = trackAdvertising('DemoRequest', { content_name: 'virtual_demo', content_category: 'demo_interaction' })
+  }
   const step = STEPS[active]
 
   return (
@@ -99,7 +105,7 @@ export default function VirtualDemo() {
                     key={item.title}
                     type="button"
                     aria-pressed={selected}
-                    onClick={() => setActive(index)}
+                    onClick={() => interact(index)}
                     className={`flex items-start gap-4 rounded-2xl border p-4 text-left transition-all ${selected ? 'border-blue-400 bg-blue-500/15' : 'border-slate-800 bg-slate-900/60 hover:border-slate-700'}`}
                   >
                     <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${selected ? 'bg-blue-500 text-white' : 'bg-slate-800 text-slate-400'}`}>{index + 1}</span>

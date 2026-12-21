@@ -1,17 +1,29 @@
 import { trackCtaClick } from '../../analytics'
 import { useEffect } from 'react'
+import { trackAdvertising } from '../../privacy/instrumentation.js'
 
 const HUBSPOT_EMBED = 'https://js-na2.hsforms.net/forms/embed/245865428.js'
 
 export default function ContactPage() {
   // The HubSpot embed script fills the .hs-form-frame placeholder with the contact form.
   useEffect(() => {
+    // HubSpot V4 confirms success, unlike a submit-button click. Match only our
+    // known form and never read or forward user-entered field values.
+    const onSuccess = (event) => {
+      if (event.detail?.formId !== '2d0028b7-cef3-4941-8bdf-99992a68cfd5') return
+      const form = window.HubSpotFormsV4?.getFormFromEvent(event)
+      const id = form?.getConversionId?.()
+      if (typeof id !== 'string' || !id) return
+      trackAdvertising('Contact', { content_name: 'contact_form', content_category: 'contact' }, 'contact:' + id)
+    }
+    window.addEventListener('hs-form-event:on-submission:success', onSuccess)
     if (!document.querySelector(`script[src="${HUBSPOT_EMBED}"]`)) {
       const script = document.createElement('script')
       script.src = HUBSPOT_EMBED
       script.defer = true
       document.head.appendChild(script)
     }
+    return () => window.removeEventListener('hs-form-event:on-submission:success', onSuccess)
   }, [])
 
   return (

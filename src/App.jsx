@@ -3,7 +3,8 @@ import { useEffect } from 'react'
 import './site/figma.css'
 import './site/site.css'
 import './App.css'
-import { trackPageView } from './analytics'
+import CookiePreferences from './privacy/CookiePreferences.jsx'
+import MarketingTracker from './privacy/MarketingTracker.jsx'
 import { ArticlePage, NotFoundPage } from './Blog.jsx'
 import { metaForRoute } from './content/seo.js'
 import { legacyRedirectFor } from './site/legacyRedirects.js'
@@ -45,15 +46,6 @@ function ScrollToTop() {
       window.scrollTo(0, 0)
     }
   }, [pathname, hash])
-  return null
-}
-
-// Fires a GA4 page_view event on every React Router location change
-function RouteTracker() {
-  const location = useLocation()
-  useEffect(() => {
-    trackPageView(location.pathname + location.search, document.title)
-  }, [location.pathname, location.search])
   return null
 }
 
@@ -143,7 +135,7 @@ function App() {
         Skip to main content
       </a>
       <ScrollToTop />
-      <RouteTracker />
+      <MarketingTracker />
       <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -165,6 +157,7 @@ function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Footer />
+      <CookiePreferences />
     </div>
   )
 }
