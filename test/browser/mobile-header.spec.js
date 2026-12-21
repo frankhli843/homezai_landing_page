@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { CONSENT_STATES, chooseAnalyticsOnly, expectAnalyticsOnlyRuntime, persistConsent } from './consent.js'
 
 const MOBILE_VIEWPORTS = [
   { name: '320x568', width: 320, height: 568 },
@@ -77,6 +78,8 @@ test('mobile header stays sticky after scroll and emits exact gtag events on cli
   await page.setViewportSize({ width: 375, height: 812 })
   await setupPage(page, baseURL)
   await page.goto('/')
+  await chooseAnalyticsOnly(page)
+  await expectAnalyticsOnlyRuntime(page)
 
   await page.evaluate(() => window.scrollTo(0, 600))
   const headerTop = await page.locator('header').evaluate((el) => Math.round(el.getBoundingClientRect().top))
@@ -102,10 +105,12 @@ test('mobile header stays sticky after scroll and emits exact gtag events on cli
 })
 
 for (const viewport of MOBILE_VIEWPORTS) {
-  test(`${viewport.name} mobile menu puts LOG IN and TRY NOW above About Us and closes on navigation`, async ({ page, baseURL }) => {
+  test(`${viewport.name} mobile menu puts LOG IN and TRY NOW above About Us and closes on navigation`, async ({ page, context, baseURL }) => {
     await page.setViewportSize({ width: viewport.width, height: viewport.height })
+    await persistConsent(context, baseURL, CONSENT_STATES.analyticsOnly)
     await setupPage(page, baseURL)
     await page.goto('/')
+    await expectAnalyticsOnlyRuntime(page)
 
     await page.getByRole('button', { name: 'Open navigation' }).click()
     const mobileNav = page.locator('#mobile-navigation')
@@ -155,6 +160,18 @@ for (const viewport of MOBILE_VIEWPORTS) {
     await expect(page.locator('#mobile-navigation')).toHaveCount(0)
   })
 }
+
+test('mobile menu LOG IN without a consent choice sends no GA4 event', async ({ page, baseURL }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await setupPage(page, baseURL)
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Your cookie choices' })).toBeVisible()
+  await page.getByRole('button', { name: 'Open navigation' }).click()
+  await page.locator('#mobile-navigation a[href="https://app.homezai.com/"]').click()
+  await expect(page.locator('#mobile-navigation')).toHaveCount(0)
+  expect(await page.evaluate(() => window.reviewEvents)).toEqual([])
+  await expect(page.locator('script[src*="googletagmanager"]')).toHaveCount(0)
+})
 
 for (const path of PAGES) {
   test(`1440x900 ${path} hides mobile header actions and preserves desktop navigation`, async ({ page, baseURL }) => {
