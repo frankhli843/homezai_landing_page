@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Homezai advertising measurement</title></head><body><script>
+// Loaded only after explicit marketing consent. No noscript tracking fallback.
+(() => {
+  const ID = '1049012837507487';
+  const consent = () => {
+    try {
+      const raw = document.cookie.split('; ').find(x => x.startsWith('homezai_privacy_v1='));
+      const c = JSON.parse(decodeURIComponent(raw?.split('=')[1] || ''));
+      return c.v === 1 && c.marketing === true && Number.isFinite(c.at) && c.at <= Date.now() && Date.now() - c.at < 15552000000;
+    } catch { return false; }
+  };
+  if (parent === window || !consent()) return;
+  // Start with a clean local path. Never expose the parent's search/hash/token,
+  // user-entered fields or referrer to Meta.
+  history.replaceState(null, '', '/');
+  const q = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
+  q.push = q; q.loaded = true; q.version = '2.0'; q.queue = []; q.disablePushState = true;
+  window.fbq = q; window._fbq = q;
+  q('set', 'autoConfig', false, ID);
+  q('consent', 'grant');
+  q('init', ID);
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.source !== parent || event.data?.type !== 'homezai:pixel-event' || !consent()) return;
+    const data = event.data;
+    const path = typeof data.path === 'string' && /^\/(?!\/)[a-zA-Z0-9/_-]*$/.test(data.path) ? data.path : '/';
+    history.replaceState(null, '', path);
+    q(data.custom ? 'trackSingleCustom' : 'trackSingle', ID, data.name, data.params);
+  });
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+  document.head.appendChild(script);
+  parent.postMessage({ type: 'homezai:pixel-ready' }, location.origin);
+})();
+</script></body></html>

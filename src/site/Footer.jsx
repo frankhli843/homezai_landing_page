@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { openCookiePreferences } from '../privacy/consentStore.js'
 
 import { CONTACT, LEGAL_LINKS, NAV_GROUPS } from './navigation.js'
 import { HOMEZAI_WORDMARK, HOMEZAI_WORDMARK_ALT, HOMEZAI_WORDMARK_HEIGHT, HOMEZAI_WORDMARK_WIDTH } from '../brand.js'
@@ -44,7 +45,7 @@ export default function Footer() {
           {NAV_GROUPS.map((group) => (
             <FooterColumn key={group.label} heading={group.label} to={group.to} links={group.items} />
           ))}
-          <FooterColumn heading="Legal" links={LEGAL_LINKS} />
+          <div><FooterColumn heading="Legal" links={LEGAL_LINKS} /><button className="privacy-footer-button mt-3 text-sm text-slate-400" type="button" onClick={openCookiePreferences}>Cookie preferences</button></div>
         </div>
         <div className="grid gap-8 border-b border-slate-800 py-7 sm:grid-cols-3">
           <div>
