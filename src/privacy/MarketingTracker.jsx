@@ -5,7 +5,8 @@ import { useConsentSnapshot } from './consentStore.js'
 import { trackPageView } from '../analytics.js'
 
 export default function MarketingTracker() {
-  const { pathname } = useLocation()
+  const { pathname: rawPathname } = useLocation()
+  const pathname = rawPathname.replace(/\/+$/, '') || '/'
   const consent = useConsentSnapshot()
   useEffect(() => {
     const pixel = advertising()
