@@ -1,5 +1,6 @@
 import { trackCtaClick } from '../../analytics'
-import { useState } from 'react'
+import { trackAdvertising } from '../../privacy/instrumentation.js'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { HOMEZAI_WORDMARK } from '../../brand.js'
 
@@ -29,6 +30,11 @@ function CheckIcon() {
 
 export default function BenefitsPage() {
   const [activeTab, setActiveTab] = useState(0)
+  const tracked = useRef(false)
+  const selectDemoTab = (index) => {
+    setActiveTab(index)
+    if (!tracked.current) tracked.current = trackAdvertising('DemoRequest', { content_name: 'virtual_demo', content_category: 'demo_interaction', button_location: 'benefits_demo' })
+  }
 
   return (
     <main id="main-content" tabIndex="-1">
@@ -105,7 +111,7 @@ export default function BenefitsPage() {
                         key={item.label}
                         type="button"
                         aria-pressed={selected}
-                        onClick={() => setActiveTab(index)}
+                        onClick={() => selectDemoTab(index)}
                         className={`flex items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold transition-colors ${selected ? 'bg-blue-600 text-white' : 'bg-slate-900 text-slate-300 hover:bg-slate-800'}`}
                       >
                         <span className="flex items-center gap-3">

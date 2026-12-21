@@ -1,4 +1,5 @@
 import { trackCtaClick } from '../../analytics'
+import { trackAdvertising } from '../../privacy/instrumentation.js'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -44,7 +45,7 @@ export default function PartnersBrokeragesPage() {
                   <path d="m12 5 7 7-7 7" />
                 </svg>
               </Link>
-              <Link to="/benefits#virtual-demo" className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-8 py-4 font-semibold text-slate-700 hover:bg-slate-50">
+              <Link onClick={() => trackAdvertising('DemoRequest', { content_name: 'virtual_demo', content_category: 'demo_request_click', button_location: 'brokerages_hero' })} to="/benefits#virtual-demo" className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-8 py-4 font-semibold text-slate-700 hover:bg-slate-50">
                 Request a Demo
               </Link>
             </div>

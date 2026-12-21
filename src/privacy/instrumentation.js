@@ -10,7 +10,20 @@ export function trackAdvertising(name, params, receipt) {
 }
 let gaLoaded = false
 export function syncAnalytics() {
-  if (typeof window === 'undefined' || !readConsent()?.analytics || gaLoaded) return
+  if (typeof window === 'undefined') return
+  if (!readConsent()?.analytics) {
+    window['ga-disable-G-VJ5C0CSR0B'] = true
+    if (gaLoaded) {
+      window.gtag?.('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+      // A different tab or the app can withdraw the root-domain cookie. Remove
+      // the already-loaded third-party runtime on the next consent sync too.
+      gaLoaded = false
+      window.location.reload()
+    }
+    return
+  }
+  if (gaLoaded) return
+  window['ga-disable-G-VJ5C0CSR0B'] = false
   gaLoaded = true
   window.dataLayer = window.dataLayer || []
   window.gtag = function () { window.dataLayer.push(arguments) }

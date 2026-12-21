@@ -92,3 +92,57 @@ test('root-domain consent is shared with the app subdomain', async ({ page, cont
   await page.goto('https://app.homezai.com/pricing/')
   await expect(page.getByRole('heading', { name: 'Your cookie choices' })).toHaveCount(0)
 })
+
+
+test('all explicit demo request links and Benefits demo interactions report interest after consent', async ({ page }) => {
+  const requests = await intercept(page)
+  await page.goto('/partners/mls')
+  await page.getByRole('link', { name: 'Request a Demo', exact: true }).click()
+  expect(events(requests, 'DemoRequest')).toHaveLength(0)
+  await page.getByRole('button', { name: 'Accept all' }).click()
+  await page.goto('/partners/mls')
+  await page.getByRole('link', { name: 'Request a Demo', exact: true }).click()
+  await expect.poll(() => events(requests, 'DemoRequest').length).toBe(1)
+  await page.goto('/partners/brokerages')
+  await page.getByRole('link', { name: 'Request a Demo', exact: true }).click()
+  await expect.poll(() => events(requests, 'DemoRequest').length).toBe(2)
+  const demo = page.locator('#virtual-demo')
+  await demo.getByRole('button').nth(1).click()
+  await demo.getByRole('button').nth(2).click()
+  await expect.poll(() => events(requests, 'DemoRequest').length).toBe(3)
+  const categories = events(requests, 'DemoRequest').map(url => JSON.parse(new URL(url).searchParams.get('params')).content_category)
+  expect(categories).toEqual(['demo_request_click', 'demo_request_click', 'demo_interaction'])
+  expect(events(requests, 'Lead')).toHaveLength(0)
+})
+
+
+test('analytics withdrawal from another tab removes the existing GA runtime on focus', async ({ page, context }) => {
+  await intercept(page)
+  await page.goto('/pricing')
+  await page.getByRole('button', { name: 'Accept all' }).click()
+  await expect(page.locator('script[src*="googletagmanager"]')).toHaveCount(1)
+  const other = await context.newPage()
+  await intercept(other)
+  await other.goto('/privacy')
+  await other.getByRole('contentinfo').getByRole('button', { name: 'Cookie preferences', exact: true }).click()
+  await other.getByRole('button', { name: 'Decline optional' }).click()
+  const reload = page.waitForEvent('framenavigated', { predicate: frame => frame === page.mainFrame() })
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await reload
+  await page.waitForLoadState('domcontentloaded')
+  await expect(page.locator('script[src*="googletagmanager"]')).toHaveCount(0)
+  await expect(page.locator('iframe[src="/meta-pixel.html"]')).toHaveCount(0)
+  await other.close()
+})
+
+
+test('existing-account activation does not count as a signup click', async ({ page }) => {
+  const requests = await intercept(page)
+  await page.goto('/try-now')
+  await page.getByRole('button', { name: 'Accept all' }).click()
+  await page.evaluate(() => document.querySelectorAll('a[target="_blank"]').forEach(link => link.addEventListener('click', event => event.preventDefault())))
+  await page.getByRole('link', { name: 'Activate my account', exact: true }).click()
+  expect(events(requests, 'SignUpClick')).toHaveLength(0)
+  await page.getByRole('link', { name: 'Request access', exact: true }).click()
+  await expect.poll(() => events(requests, 'SignUpClick').length).toBe(1)
+})

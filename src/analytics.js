@@ -28,7 +28,7 @@ export function trackPageView(path, title) {
  * @param {Object} [params] - non-sensitive parameters (location, category, page_path)
  */
 export function trackEvent(eventName, params) {
-  if (eventName === 'try_now_click' || eventName === 'try_now_app_click') trackAdvertising('SignUpClick', { button_location: params?.button_location || 'try_now', content_name: eventName })
+  if (eventName === 'try_now_click' || (eventName === 'try_now_app_click' && params?.cta_label === 'Request access')) trackAdvertising('SignUpClick', { button_location: params?.button_location || 'try_now', content_name: eventName })
   if (typeof window === 'undefined' || !readConsent()?.analytics || typeof window.gtag !== 'function') return
   window.gtag('event', eventName, params || {})
 }
