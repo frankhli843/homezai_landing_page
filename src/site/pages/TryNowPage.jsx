@@ -110,10 +110,10 @@ function LoginChoices() {
       <div className="flex flex-col rounded-2xl border border-blue-200 bg-blue-50/70 p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-blue-600">Already on an MLS roster</p>
         <h3 className="mt-2 text-lg font-bold text-slate-950">Activate your account</h3>
-        <p className="mt-2 text-sm leading-6 text-slate-600">
-          Your free agent account may already be waiting for you. Sign up in the app with Google or the email address on your MLS profile, and Homezai connects your MLS details. Then add your headshot and logo and share your booking link.
+        <p className="mb-5 mt-2 text-sm leading-6 text-slate-600">
+          Your free agent account may already be waiting. Sign up in the app with Google or the email on your MLS profile, and Homezai connects your MLS details.
         </p>
-        <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Activate my account')} className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 font-bold text-white hover:bg-blue-700">
+        <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Activate my account')} className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 font-bold text-white hover:bg-blue-700">
           Activate my account
           <ArrowRight />
         </a>
@@ -121,10 +121,10 @@ function LoginChoices() {
       <div className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50 p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-500">New to Homezai</p>
         <h3 className="mt-2 text-lg font-bold text-slate-950">Create a free account</h3>
-        <p className="mt-2 text-sm leading-6 text-slate-600">
-          Not on an MLS roster yet, or using a different email? Sign up in the app with Google or your email address and start with a free account.
+        <p className="mb-5 mt-2 text-sm leading-6 text-slate-600">
+          Not on an MLS roster yet, or using a different email? Sign up in the app with Google or your email and start free.
         </p>
-        <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Create a free account')} className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg border border-blue-600 px-5 py-3 text-sm font-bold text-blue-700 hover:bg-blue-50">
+        <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Create a free account')} className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl border border-blue-600 bg-white px-7 py-3.5 font-bold text-blue-700 hover:bg-blue-50">
           Create a free account
           <ArrowRight />
         </a>
