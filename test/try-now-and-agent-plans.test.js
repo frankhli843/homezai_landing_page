@@ -28,7 +28,7 @@ test('/try-now/ is a real prerendered route with its own metadata', () => {
 test('the Try Now page collects no credentials and hands off to the app', () => {
   const source = siteSource('pages', 'TryNowPage.jsx')
   assert.doesNotMatch(source, /<input|<form|type="password"|autoComplete=/)
-  assert.match(source, /href={APP_URL}/)
+  assert.match(source, /href={\s*`\$\{APP_URL\}\?signup=true`\s*}/)
   assert.match(siteSource('navigation.js'), /export const APP_URL = 'https:\/\/app\.homezai\.com\/'/)
   assert.match(source, /Activate your account/)
   assert.match(source, /Create a free account/)

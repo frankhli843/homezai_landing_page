@@ -9,7 +9,7 @@ import './TryNowPage.css'
 /*
  * TRY NOW follows the roster-first journey. Agents whose brokerage, MLS or association
  * already works with Homezai activate the account that is waiting for them; everyone
- * else requests access. The login itself is only ever created inside the Homezai app,
+ * else creates a free account. The login itself is only ever created inside the Homezai app,
  * so this page has no email or password fields of its own.
  */
 
@@ -111,9 +111,9 @@ function LoginChoices() {
         <p className="text-xs font-bold uppercase tracking-widest text-blue-600">Already on an MLS roster</p>
         <h3 className="mt-2 text-lg font-bold text-slate-950">Activate your account</h3>
         <p className="mb-5 mt-2 text-sm leading-6 text-slate-600">
-          Your free agent account may already be waiting. Sign up in the app with Google or the email on your MLS profile, and Homezai connects your MLS details.
+          Use Google or an emailed sign-in link with the email on your MLS profile. Homezai connects matching MLS details automatically, with no MLS ID or password to enter.
         </p>
-        <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Activate my account')} className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 font-bold text-white hover:bg-blue-700">
+        <a href={`${APP_URL}?signup=true`} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Activate my account')} className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 font-bold text-white hover:bg-blue-700">
           Activate my account
           <ArrowRight />
         </a>
@@ -122,9 +122,9 @@ function LoginChoices() {
         <p className="text-xs font-bold uppercase tracking-widest text-slate-500">New to Homezai</p>
         <h3 className="mt-2 text-lg font-bold text-slate-950">Create a free account</h3>
         <p className="mb-5 mt-2 text-sm leading-6 text-slate-600">
-          Not on an MLS roster yet, or using a different email? Sign up in the app with Google or your email and start free.
+          Not on an MLS roster yet, or using a different email? Start free with Google or an emailed sign-in link. Agents can ask our team to connect their MLS record.
         </p>
-        <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Create a free account')} className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl border border-blue-600 bg-white px-7 py-3.5 font-bold text-blue-700 hover:bg-blue-50">
+        <a href={`${APP_URL}?signup=true`} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Create a free account')} className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl border border-blue-600 bg-white px-7 py-3.5 font-bold text-blue-700 hover:bg-blue-50">
           Create a free account
           <ArrowRight />
         </a>
