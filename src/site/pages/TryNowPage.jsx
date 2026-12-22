@@ -108,10 +108,10 @@ function LoginChoices() {
   return (
     <div className="mt-6 grid gap-5 sm:grid-cols-2">
       <div className="flex flex-col rounded-2xl border border-blue-200 bg-blue-50/70 p-5">
-        <p className="text-xs font-bold uppercase tracking-widest text-blue-600">Already on a roster</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-blue-600">Already on an MLS roster</p>
         <h3 className="mt-2 text-lg font-bold text-slate-950">Activate your account</h3>
         <p className="mt-2 text-sm leading-6 text-slate-600">
-          If your brokerage, MLS or association works with Homezai, your account may already be waiting for you. Log in with the email address they have on file. Never set a password? Choose Forgot password in the app.
+          Your free agent account may already be waiting for you. Sign up in the app with Google or the email address on your MLS profile, and Homezai connects your MLS details. Then add your headshot and logo and share your booking link.
         </p>
         <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Activate my account')} className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 font-bold text-white hover:bg-blue-700">
           Activate my account
@@ -120,12 +120,12 @@ function LoginChoices() {
       </div>
       <div className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50 p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-500">New to Homezai</p>
-        <h3 className="mt-2 text-lg font-bold text-slate-950">Request access</h3>
+        <h3 className="mt-2 text-lg font-bold text-slate-950">Create a free account</h3>
         <p className="mt-2 text-sm leading-6 text-slate-600">
-          Not on a roster yet, or your email was not found? Join the waitlist in the app with your name, email, city and role, and the Homezai team will follow up.
+          Not on an MLS roster yet, or using a different email? Sign up in the app with Google or your email address and start with a free account.
         </p>
-        <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Request access')} className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg border border-blue-600 px-5 py-3 text-sm font-bold text-blue-700 hover:bg-blue-50">
-          Request access
+        <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Create a free account')} className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg border border-blue-600 px-5 py-3 text-sm font-bold text-blue-700 hover:bg-blue-50">
+          Create a free account
           <ArrowRight />
         </a>
       </div>

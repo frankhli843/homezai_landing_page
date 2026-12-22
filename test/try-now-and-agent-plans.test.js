@@ -31,7 +31,8 @@ test('the Try Now page collects no credentials and hands off to the app', () => 
   assert.match(source, /href={APP_URL}/)
   assert.match(siteSource('navigation.js'), /export const APP_URL = 'https:\/\/app\.homezai\.com\/'/)
   assert.match(source, /Activate your account/)
-  assert.match(source, /Request access/)
+  assert.match(source, /Create a free account/)
+  assert.doesNotMatch(source, /waitlist|Forgot password/i)
 })
 
 test('the header CTA is TRY NOW and points at /try-now', () => {

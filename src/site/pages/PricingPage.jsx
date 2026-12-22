@@ -708,7 +708,7 @@ export default function PricingPage() {
                 <span className="text-2xl font-light text-blue-600 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
               <div className="max-w-3xl pt-4 leading-7 text-slate-600">
-                Select Try Now, activate your account or request access, then add the property address in the Homezai app and choose the first workflow you want to activate. Your first listing is at no cost.
+                Select Try Now, activate your account or create a free account, then add the property address in the Homezai app and choose the first workflow you want to activate. Your first listing is at no cost.
               </div>
             </details>
             <details className="group py-6">

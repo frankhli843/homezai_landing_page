@@ -56,7 +56,7 @@ test('mobile step selectors expose intent, usable targets, focus and navigation'
   await expect(page.locator('main h2')).toHaveText('Select Listing')
   await controls.first().click()
   await expect(page.getByRole('heading', { name: 'Activate your account' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Request access' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Create a free account' })).toBeVisible()
   await expect(page.locator('main input')).toHaveCount(0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
 })
