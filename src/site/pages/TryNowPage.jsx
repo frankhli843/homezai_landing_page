@@ -9,7 +9,7 @@ import './TryNowPage.css'
 /*
  * TRY NOW follows the roster-first journey. Agents whose brokerage, MLS or association
  * already works with Homezai activate the account that is waiting for them; everyone
- * else requests access. The login itself is only ever created inside the Homezai app,
+ * else creates a free account. The login itself is only ever created inside the Homezai app,
  * so this page has no email or password fields of its own.
  */
 
@@ -108,24 +108,24 @@ function LoginChoices() {
   return (
     <div className="mt-6 grid gap-5 sm:grid-cols-2">
       <div className="flex flex-col rounded-2xl border border-blue-200 bg-blue-50/70 p-5">
-        <p className="text-xs font-bold uppercase tracking-widest text-blue-600">Already on a roster</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-blue-600">Already on an MLS roster</p>
         <h3 className="mt-2 text-lg font-bold text-slate-950">Activate your account</h3>
-        <p className="mt-2 text-sm leading-6 text-slate-600">
-          If your brokerage, MLS or association works with Homezai, your account may already be waiting for you. Log in with the email address they have on file. Never set a password? Choose Forgot password in the app.
+        <p className="mb-5 mt-2 text-sm leading-6 text-slate-600">
+          Use Google or an emailed sign-in link with the email on your MLS profile. Homezai connects matching MLS details automatically, with no MLS ID or password to enter.
         </p>
-        <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Activate my account')} className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 font-bold text-white hover:bg-blue-700">
+        <a href={`${APP_URL}?signup=true`} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Activate my account')} className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 font-bold text-white hover:bg-blue-700">
           Activate my account
           <ArrowRight />
         </a>
       </div>
       <div className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50 p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-500">New to Homezai</p>
-        <h3 className="mt-2 text-lg font-bold text-slate-950">Request access</h3>
-        <p className="mt-2 text-sm leading-6 text-slate-600">
-          Not on a roster yet, or your email was not found? Join the waitlist in the app with your name, email, city and role, and the Homezai team will follow up.
+        <h3 className="mt-2 text-lg font-bold text-slate-950">Create a free account</h3>
+        <p className="mb-5 mt-2 text-sm leading-6 text-slate-600">
+          Not on an MLS roster yet, or using a different email? Start free with Google or an emailed sign-in link. Agents can ask our team to connect their MLS record.
         </p>
-        <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Request access')} className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg border border-blue-600 px-5 py-3 text-sm font-bold text-blue-700 hover:bg-blue-50">
-          Request access
+        <a href={`${APP_URL}?signup=true`} target="_blank" rel="noopener noreferrer" onClick={trackAppClick('Create a free account')} className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl border border-blue-600 bg-white px-7 py-3.5 font-bold text-blue-700 hover:bg-blue-50">
+          Create a free account
           <ArrowRight />
         </a>
       </div>

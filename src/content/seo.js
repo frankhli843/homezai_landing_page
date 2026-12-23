@@ -69,7 +69,7 @@ const STATIC_META = {
   '/try-now/': {
     title: 'Try Homezai',
     description:
-      'Activate the Homezai account your brokerage or MLS set up for you, or request access. Premium Agent is $0/month.',
+      'Activate your free Homezai agent account with your MLS email, or create a free account. Premium Agent is $0/month.',
   },
   '/integrations/': {
     title: 'Integrations',

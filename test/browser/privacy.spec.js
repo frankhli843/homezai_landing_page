@@ -143,6 +143,6 @@ test('existing-account activation does not count as a signup click', async ({ pa
   await page.evaluate(() => document.querySelectorAll('a[target="_blank"]').forEach(link => link.addEventListener('click', event => event.preventDefault())))
   await page.getByRole('link', { name: 'Activate my account', exact: true }).click()
   expect(events(requests, 'SignUpClick')).toHaveLength(0)
-  await page.getByRole('link', { name: 'Request access', exact: true }).click()
+  await page.getByRole('link', { name: 'Create a free account', exact: true }).click()
   await expect.poll(() => events(requests, 'SignUpClick').length).toBe(1)
 })
